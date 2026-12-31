@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#04060d">
+  <meta name="description" content="Galit ni Misis — a 43-second Filipino New Year fireworks spectacular. Gold, thunder, hearts, smileys, and one very angry wife.">
+  <title>Galit ni Misis — The Ultimate Firework Show</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Cpath d='M32 7l4.5 19L52 16 42 31l19 4.5L42 40l10 15-15.5-10L32 64l-4.5-19L12 55l10-15L3 35.5 22 31 12 16l15.5 10z' fill='%23ffd166'/%3E%3Ccircle cx='32' cy='35' r='5' fill='%23fff4dd'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <main id="stage" data-state="poster" aria-label="Galit ni Misis — fireworks show">
+
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="ui-shade" aria-hidden="true"></div>
+
+      <!-- The tiny, lonely spark that starts everything -->
+      <div id="openingSpark" class="timed fx-spark" data-start="1.45" data-end="3.62" aria-hidden="true">
+        <span class="spark-halo"></span>
+        <span class="spark-flare spark-flare-h"></span>
+        <span class="spark-flare spark-flare-v"></span>
+        <span class="spark-core"></span>
+      </div>
+
+      <!-- Captions and title cards that pop over the show -->
+      <div class="overlay-layer" id="overlayLayer">
+
+        <div id="openingTitle" class="timed fx-opening-title" data-start="7.85" data-end="10.45">
+          <p class="kicker">NGAYONG GABI, MAGSA-SALITA ANG LANGIT</p>
+          <h1 class="gold-text">GALIT NI MISIS</h1>
+          <div class="ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+          <p class="sub">ISANG FILIPINO NEW YEAR FIREWORKS SPECTACULAR</p>
+        </div>
+
+        <div id="hoy" class="timed fx-hoy" data-start="12.42" data-end="14.35">
+          <span class="hoy-tint" aria-hidden="true"></span>
+          <span class="hoy-burst" aria-hidden="true"></span>
+          <p class="hoy-kicker">SIGAW MULA SA KUSINA</p>
+          <div class="hoy-word" data-text="HOY!"><span>HOY!</span></div>
+          <p class="hoy-sub">Biglang katahimikan. Kahit ang langit, natakot.</p>
+        </div>
+
+        <div id="capSino" class="timed fx-caption fx-caption-hot" data-start="15.02" data-end="17.1">
+          <p class="cap-kicker">BANTAYAN NG KAPITBAHAY</p>
+          <p class="cap-main">SINO NA NAMAN YAN?!</p>
+          <p class="cap-sub">May kumakatok na naman sa gate.</p>
+        </div>
+
+        <div id="capUmuwi" class="timed fx-caption fx-caption-rose" data-start="18.5" data-end="20.65">
+          <p class="cap-kicker">PAALALA NG PUSO</p>
+          <p class="cap-main">UMUWI KA NA!</p>
+          <p class="cap-sub">Bago pa lumamig ang ulam… at ang ulo.</p>
+        </div>
+
+        <div id="capWala" class="timed fx-caption fx-caption-gold" data-start="22.7" data-end="24.75">
+          <p class="cap-kicker">WALANG LUSUTAN</p>
+          <p class="cap-main">WALA KANG TAKAS!</p>
+          <p class="cap-sub">Kahit saan ka tumingin, may putok.</p>
+        </div>
+
+        <div id="capHappy" class="timed fx-caption fx-caption-fiesta" data-start="34.55" data-end="36.6">
+          <p class="cap-kicker">PAGBATI NG ASAWANG GALIT</p>
+          <p class="cap-main">HAPPY NEW YEAR, SINTA!</p>
+          <p class="cap-sub">Umuwi ka na. May pangako ako… at putukan.</p>
+        </div>
+
+        <div id="finalTagline" class="timed fx-final" data-start="37.85" data-end="42.45">
+          <p class="cap-kicker">ANG HATOL NG LANGIT</p>
+          <p class="final-main gold-text">ISANG PUTOK LANG, TALO ANG LAHAT!</p>
+          <p class="final-sub">HAPPY NEW YEAR, SINTA!</p>
+        </div>
+
+      </div>
+
+      <!-- Top bar -->
+      <header class="topbar show-ui">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <div class="brand-text">
+            <strong>GALIT NI MISIS</strong>
+            <span>Fireworks Spectacular</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="qualityBtn" class="pill-btn" type="button" title="Palitan ang quality ng render">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span id="qualityLabel">AUTO</span>
+          </button>
+          <button id="muteBtn" class="icon-btn" type="button" aria-label="I-mute ang tunog" aria-pressed="false" title="Mute (M)">
+            <svg class="ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.4V5.6L7.6 9.5H4Z"/><path d="M15.5 8.6a5 5 0 0 1 0 6.8"/><path d="M18 6a8.4 8.4 0 0 1 0 12"/></svg>
+            <svg class="ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.4V5.6L7.6 9.5H4Z"/><path d="m15.6 9.4 4.8 5.2"/><path d="m20.4 9.4-4.8 5.2"/></svg>
+          </button>
+          <button id="fullscreenBtn" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen (F)">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9V4.5H9"/><path d="M15 4.5h4.5V9"/><path d="M19.5 15v4.5H15"/><path d="M9 19.5H4.5V15"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Pause veil -->
+      <div id="pauseVeil" class="pause-veil" aria-hidden="true">
+        <div class="pause-card">
+          <p class="kicker">NAKA-PAUSE</p>
+          <h2 class="gold-text">HINDI PA TAPOS<br>ANG GALIT.</h2>
+          <p class="pause-note">Huminga ka muna. Naghihintay ang langit.</p>
+          <button id="resumeBtn" class="btn-primary" type="button">
+            <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+            <span>ITULOY ANG SHOW</span>
+          </button>
+          <p class="pause-hint"><kbd>Space</kbd> upang ituloy <span>·</span> <kbd>R</kbd> upang ulitin</p>
+        </div>
+      </div>
+
+      <!-- Transport controls -->
+      <footer class="controlbar show-ui" id="controlbar">
+        <button class="round-btn" id="playBtn" type="button" aria-label="I-pause" title="Pause (Space)">
+          <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.4" height="13" rx="0.6"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="0.6"/></svg>
+          <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+        </button>
+        <div class="transport">
+          <div class="transport-top">
+            <span class="chapter" id="chapterLabel">PROLOGUE</span>
+            <span class="timecode" id="timecode">00:00 <em>/ 00:43</em></span>
+          </div>
+          <div class="track" id="track" aria-hidden="true">
+            <div class="track-rail"></div>
+            <div class="track-fill" id="timelineFill"></div>
+            <div class="track-head" id="timelineHead"></div>
+            <div class="track-marks" id="timelineMarks"></div>
+          </div>
+        </div>
+        <button class="round-btn" id="restartBtn" type="button" aria-label="Ulitin mula sa simula" title="Ulitin (R)">
+          <svg class="ico ico-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M19.2 4.6v4.2H15"/></svg>
+        </button>
+      </footer>
+
+      <!-- POSTER -->
+      <section id="poster" class="card-layer poster" aria-label="Simula">
+        <div class="poster-frame" aria-hidden="true"></div>
+        <div class="poster-inner">
+          <p class="poster-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>ISANG FILIPINO NEW YEAR FIREWORKS SPECTACULAR</p>
+          <h1 class="poster-title" aria-label="Galit ni Misis">
+            <span class="line line-one gold-text">GALIT</span>
+            <span class="line line-two"><em class="gold-soft">ni</em><span class="gold-text">MISIS</span></span>
+          </h1>
+          <p class="poster-tagline">ISANG PUTOK LANG, TALO ANG LAHAT.</p>
+          <p class="poster-copy">Apatnapu’t-tatlong segundong gold, kulog, puso, at isang napaka-galit na misis. Lakasan ang tunog. Hayaang magsalita ang langit.</p>
+          <div class="poster-actions">
+            <button id="startBtn" class="btn-primary btn-hero" type="button">
+              <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+              <span>SIMULAN ANG SHOW</span>
+            </button>
+            <span class="poster-cta-note">43 SECONDS<br>SOUND ON</span>
+          </div>
+          <ul class="poster-chips" aria-label="Mga detalye">
+            <li>4K UHD</li>
+            <li>16:9</li>
+            <li>00:43</li>
+            <li>SOUND ON</li>
+          </ul>
+        </div>
+        <div class="poster-foot">
+          <span><kbd>Space</kbd> i-pause <span class="sep">·</span> <kbd>R</kbd> ulitin <span class="sep">·</span> <kbd>M</kbd> mute</span>
+          <span class="poster-credit">Gawa sa apoy, kulog, at tampo.</span>
+        </div>
+      </section>
+
+      <!-- END CARD -->
+      <section id="endcard" class="card-layer endcard" aria-label="Tapos na">
+        <div class="endcard-inner">
+          <p class="kicker">TAPOS NA ANG PUTUKAN</p>
+          <h2 class="end-title gold-text">GALIT <em class="gold-soft">ni</em> MISIS</h2>
+          <p class="end-tagline gold-text">ISANG PUTOK LANG, TALO ANG LAHAT!</p>
+          <div class="ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+          <p class="end-note">“Happy New Year, Sinta. Umuwi ka na raw.”</p>
+          <div class="end-actions">
+            <button id="replayBtn" class="btn-primary btn-hero" type="button">
+              <svg class="ico ico-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M19.2 4.6v4.2H15"/></svg>
+              <span>PANOORIN MULI</span>
+            </button>
+          </div>
+          <p class="end-hint">o pindutin ang <kbd>R</kbd></p>
+        </div>
+      </section>
+
+      <!-- No-WebGL fallback -->
+      <section id="fallback" class="fallback" hidden>
+        <div class="fallback-card">
+          <p class="kicker">OH NO</p>
+          <h2 class="gold-text">HINDI BUMUKAS<br>ANG LANGIT.</h2>
+          <p>Kailangan ng browser na may WebGL2 at hardware acceleration para lumabas ang fireworks. Subukan ang pinakabagong Chrome, Edge, o Firefox, at siguraduhing naka-on ang GPU acceleration.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <noscript>
+    <div class="noscript">Kailangan ng JavaScript para sumabog ang show.</div>
+  </noscript>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
